@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100dvh;
+  width: 100dvw;
+  @apply overflow-x-hidden overflow-y-auto;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 220.9 39.3% 11%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 71.4% 4.1%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 20% 98%;
+    --primary-foreground: 220.9 39.3% 11%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 216 12.2% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.sidebar-scroll {
+  scrollbar-width: none; /* Hide the scrollbar in Firefox */
+  background-color: transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0; /* Hide the scrollbar */
+  background-color: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track-piece {
+  width: 0; /* Hide the scrollbar track piece */
+  background-color: transparent;
+}
+
+.linear-gradient-green {
+  background-image: linear-gradient(
+    145deg,
+    var(--selected-green) 5%,
+    /* Use --selected-green variable */ transparent 5%,
+    transparent 10%,
+    var(--selected-green) 10%,
+    var(--selected-green) 15%,
+    transparent 15%,
+    transparent 20%,
+    var(--selected-green) 20%,
+    var(--selected-green) 25%,
+    transparent 25%,
+    transparent 30%,
+    var(--selected-green) 30%,
+    var(--selected-green) 35%,
+    transparent 35%,
+    transparent 40%,
+    var(--selected-green) 40%,
+    var(--selected-green) 45%,
+    transparent 45%,
+    transparent 50%,
+    var(--selected-green) 50%,
+    /* Repeat the gradient for each 50% */ var(--selected-green) 55%,
+    transparent 55%,
+    transparent 60%,
+    var(--selected-green) 60%,
+    var(--selected-green) 65%,
+    transparent 65%,
+    transparent 70%,
+    var(--selected-green) 70%,
+    var(--selected-green) 75%,
+    transparent 75%,
+    transparent 80%,
+    var(--selected-green) 80%,
+    var(--selected-green) 85%,
+    transparent 85%,
+    transparent 90%,
+    var(--selected-green) 90%,
+    var(--selected-green) 95%,
+    transparent 95%,
+    transparent 100%
+  );
+}
+
+.linear-gradient-warning {
+  background-image: linear-gradient(
+    145deg,
+    var(--warning-primary) 5%,
+    /* Use --selected-green variable */ transparent 5%,
+    transparent 10%,
+    var(--warning-primary) 10%,
+    var(--warning-primary) 15%,
+    transparent 15%,
+    transparent 20%,
+    var(--warning-primary) 20%,
+    var(--warning-primary) 25%,
+    transparent 25%,
+    transparent 30%,
+    var(--warning-primary) 30%,
+    var(--warning-primary) 35%,
+    transparent 35%,
+    transparent 40%,
+    var(--warning-primary) 40%,
+    var(--warning-primary) 45%,
+    transparent 45%,
+    transparent 50%,
+    var(--warning-primary) 50%,
+    /* Repeat the gradient for each 50% */ var(--warning-primary) 55%,
+    transparent 55%,
+    transparent 60%,
+    var(--warning-primary) 60%,
+    var(--warning-primary) 65%,
+    transparent 65%,
+    transparent 70%,
+    var(--warning-primary) 70%,
+    var(--warning-primary) 75%,
+    transparent 75%,
+    transparent 80%,
+    var(--warning-primary) 80%,
+    var(--warning-primary) 85%,
+    transparent 85%,
+    transparent 90%,
+    var(--warning-primary) 90%,
+    var(--warning-primary) 95%,
+    transparent 95%,
+    transparent 100%
+  );
+}
+
+.linear-gradient-error {
+  background-image: linear-gradient(
+    145deg,
+    var(--error-primary) 5%,
+    /* Use --selected-green variable */ transparent 5%,
+    transparent 10%,
+    var(--error-primary) 10%,
+    var(--error-primary) 15%,
+    transparent 15%,
+    transparent 20%,
+    var(--error-primary) 20%,
+    var(--error-primary) 25%,
+    transparent 25%,
+    transparent 30%,
+    var(--error-primary) 30%,
+    var(--error-primary) 35%,
+    transparent 35%,
+    transparent 40%,
+    var(--error-primary) 40%,
+    var(--error-primary) 45%,
+    transparent 45%,
+    transparent 50%,
+    var(--error-primary) 50%,
+    /* Repeat the gradient for each 50% */ var(--error-primary) 55%,
+    transparent 55%,
+    transparent 60%,
+    var(--error-primary) 60%,
+    var(--error-primary) 65%,
+    transparent 65%,
+    transparent 70%,
+    var(--error-primary) 70%,
+    var(--error-primary) 75%,
+    transparent 75%,
+    transparent 80%,
+    var(--error-primary) 80%,
+    var(--error-primary) 85%,
+    transparent 85%,
+    transparent 90%,
+    var(--error-primary) 90%,
+    var(--error-primary) 95%,
+    transparent 95%,
+    transparent 100%
+  );
+}
+
+.linear-gradient-twilight {
+  background-image: linear-gradient(
+    145deg,
+    var(--twilight-blue) 5%,
+    /* Use --selected-green variable */ transparent 5%,
+    transparent 10%,
+    var(--twilight-blue) 10%,
+    var(--twilight-blue) 15%,
+    transparent 15%,
+    transparent 20%,
+    var(--twilight-blue) 20%,
+    var(--twilight-blue) 25%,
+    transparent 25%,
+    transparent 30%,
+    var(--twilight-blue) 30%,
+    var(--twilight-blue) 35%,
+    transparent 35%,
+    transparent 40%,
+    var(--twilight-blue) 40%,
+    var(--twilight-blue) 45%,
+    transparent 45%,
+    transparent 50%,
+    var(--twilight-blue) 50%,
+    /* Repeat the gradient for each 50% */ var(--twilight-blue) 55%,
+    transparent 55%,
+    transparent 60%,
+    var(--twilight-blue) 60%,
+    var(--twilight-blue) 65%,
+    transparent 65%,
+    transparent 70%,
+    var(--twilight-blue) 70%,
+    var(--twilight-blue) 75%,
+    transparent 75%,
+    transparent 80%,
+    var(--twilight-blue) 80%,
+    var(--twilight-blue) 85%,
+    transparent 85%,
+    transparent 90%,
+    var(--twilight-blue) 90%,
+    var(--twilight-blue) 95%,
+    transparent 95%,
+    transparent 100%
+  );
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(700%);
+  }
+}
+
+.slide-animation {
+  animation: slide 8s ease-in-out infinite;
+}
+
+.linear-gradient-onboarding {
+  background: linear-gradient(180deg, #e6e66a 53.32%, #ffffdb 70.74%);
+}
+
+@keyframes carAnimation {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  75% {
+    transform: translateX(150%);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  100% {
+    transform: translateX(510%); /* Moves the car out */
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+.slide-animation-loading {
+  animation: carAnimation 8s ease-in-out infinite;
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.container-plans {
+  position: absolute;
+  bottom: 200vh;
+  top: 18dvh;
+  transition: top 1s;
+  animation: slideInFromBottom 2s forwards;
+}
+
+.container-plans-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(0);
+  animation: blurTransition 2s ease-in-out forwards;
+  z-index: 2;
+}
+
+@keyframes blurTransition {
+  from {
+    backdrop-filter: blur(0);
+  }
+  to {
+    backdrop-filter: blur(4px);
+  }
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: blue !important;
+  border-radius: 4px;
+}
+
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.resizing {
+  z-index: 20 !important;
+}
