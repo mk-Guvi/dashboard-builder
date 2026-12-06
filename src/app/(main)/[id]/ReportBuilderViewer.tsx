@@ -1,11 +1,9 @@
 "use client";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import  { Responsive } from "react-grid-layout";
 
 import "/node_modules/react-grid-layout/css/styles.css";
 import "/node_modules/react-resizable/css/styles.css";
-
-import { withResizeDetector } from "react-resize-detector";
 
 import { RenderWidgets } from "./edit/RenderWidgets";
 import { useParams } from "next/navigation";
@@ -13,9 +11,18 @@ import { ReportDetailsT } from "./edit/useReportEditorState";
 import { getReportDetails } from "@/lib/pg/queries";
 import { SkeletonLoader } from "../home/loaders";
 
-const ResponsiveGridLayout = withResizeDetector(Responsive);
-
 function ReportBuilderViewer() {
+  const containerRef = useRef<HTMLElement>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setContainerWidth(entry.contentRect.width);
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
   const [loading,setLoading]=useState(true)
   const params = useParams();
   const [reportDetails, setReportDetails] = useState<ReportDetailsT>({
@@ -52,8 +59,9 @@ useEffect(()=>{
       <header className="inline-flex justify-between gap-2 px-2 flex-wrap">
         <h1 className="font-semibold tracking-wide text-2xl">{reportDetails?.reportName||'Dashboard'}</h1>
       </header>
-      <section className="w-full flex-1 h-full rounded flex overflow-y-auto">
-        <ResponsiveGridLayout
+      <section ref={containerRef} className="w-full min-w-0 flex-1 h-full rounded flex overflow-y-auto">
+        {containerWidth > 0 && <Responsive
+          width={containerWidth}
           breakpoints={{ lg: 1100, md: 896, sm: 668, xs: 380, xxs: 0 }}
           rowHeight={30}
           margin={[10, 40]}
@@ -95,7 +103,7 @@ useEffect(()=>{
               );
             })
           )}
-        </ResponsiveGridLayout>
+        </Responsive>}
       </section>
     </main>
   );

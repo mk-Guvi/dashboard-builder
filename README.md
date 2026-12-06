@@ -20,7 +20,7 @@ Use a pooled Neon connection for `DATABASE_URL` and a direct connection for `DAT
 node --env-file=.env.neon.local db/migrate.mjs
 ```
 
-The migration creates the dashboard and authentication tables; it does not copy local users or data. The optional `db/002_seed.sql` contains sample sales metrics. The services importer expects an external `service-usage.json` file and is not run automatically.
+The migration creates the dashboard and authentication tables; it does not copy local users or data. The optional `db/002_seed.sql` contains sample sales metrics. Import an external services JSON file with `node --env-file=.env.neon.local db/load-services-usage.mjs /path/to/service-usage.json`. The importer runs in a transaction, preserves source values (including null latency and negative cost), and refuses to overwrite or duplicate an already populated table.
 
 Import `mk-Guvi/dashboard-builder` into Vercel. The project uses Next.js, Fluid compute, and the Singapore function region to match its Neon database. Configure these production environment variables before deploying:
 
