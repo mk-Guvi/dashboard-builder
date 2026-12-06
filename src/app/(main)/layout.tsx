@@ -4,7 +4,7 @@ import AppShell from "@/components/layout/AppShell";
 import { auth } from "@/lib/auth";
 
 export default async function MainLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth.api.getSession({ headers: headers() });
+  const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
   return (
     <AppShell name={session.user.name} email={session.user.email}>

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { dbError, pool } from "@/lib/db";
 import { getCurrentUser, unauthorized } from "@/lib/session";
 
-type Context = { params: { url: string } };
+type Context = { params: Promise<{ url: string }> };
 
 function toReport(row: {
   report_name: string;
@@ -19,13 +19,14 @@ function toReport(row: {
 }
 
 export async function GET(_request: Request, { params }: Context) {
+  const { url } = await params;
   if (!(await getCurrentUser())) return unauthorized();
   try {
     const result = await pool.query(
       `SELECT report_name, report_url, draft_state, main_state
        FROM report_list
        WHERE report_url = $1`,
-      [params.url],
+      [url],
     );
     return NextResponse.json({ data: result.rows[0] ? toReport(result.rows[0]) : null, error: null });
   } catch (error) {
@@ -34,6 +35,7 @@ export async function GET(_request: Request, { params }: Context) {
 }
 
 export async function PATCH(request: Request, { params }: Context) {
+  const { url } = await params;
   if (!(await getCurrentUser())) return unauthorized();
   const body = (await request.json()) as {
     reportName?: string;
@@ -69,7 +71,7 @@ export async function PATCH(request: Request, { params }: Context) {
   if (sets.length === 0) {
     return NextResponse.json({ data: null, error: null });
   }
-  values.push(params.url);
+  values.push(url);
   try {
     const result = await pool.query(
       `UPDATE report_list SET ${sets.join(", ")}
@@ -88,9 +90,10 @@ export async function PATCH(request: Request, { params }: Context) {
 }
 
 export async function DELETE(_request: Request, { params }: Context) {
+  const { url } = await params;
   if (!(await getCurrentUser())) return unauthorized();
   try {
-    await pool.query(`DELETE FROM report_list WHERE report_url = $1`, [params.url]);
+    await pool.query(`DELETE FROM report_list WHERE report_url = $1`, [url]);
     return NextResponse.json({ error: null });
   } catch (error) {
     return NextResponse.json({ error: dbError(error) }, { status: 500 });

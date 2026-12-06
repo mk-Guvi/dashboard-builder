@@ -44,10 +44,10 @@ export function PieChartSettingsContent({
   }, []);
 
   const handleNestedWidgetState = useCallback(
-    (key: keyof PieChartWidgetSettingsT, value: any) => {
+    <K extends keyof PieChartWidgetSettingsT,>(key: K, value: PieChartWidgetSettingsT[K]) => {
       setWidgetDetails((prev) => {
         const updatedData = produce(prev, (draft) => {
-          draft.widgetSettings[key] = value;
+          draft.widgetSettings = { ...draft.widgetSettings, [key]: value };
         });
         return updatedData;
       });

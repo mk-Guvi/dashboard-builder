@@ -47,10 +47,10 @@ export function BarChartSettingsContent({
   }, []);
 
   const handleNestedWidgetState = useCallback(
-    (key: keyof BarChartWidgetSettingsT, value: any) => {
+    <K extends keyof BarChartWidgetSettingsT,>(key: K, value: BarChartWidgetSettingsT[K]) => {
       setWidgetDetails((prev) => {
         const updatedData = produce(prev, (draft) => {
-          draft.widgetSettings[key] = value;
+          draft.widgetSettings = { ...draft.widgetSettings, [key]: value };
         });
         return updatedData;
       });

@@ -53,10 +53,10 @@ export function LineChartSettingsContent({
   );
 
   const handleNestedWidgetState = useCallback(
-    (key: keyof LineChartWidgetSettingsT, value: any) => {
+    <K extends keyof LineChartWidgetSettingsT,>(key: K, value: LineChartWidgetSettingsT[K]) => {
       setWidgetDetails((prev) => {
         const updatedData = produce(prev, (draft) => {
-          draft.widgetSettings[key] = value;
+          draft.widgetSettings = { ...draft.widgetSettings, [key]: value };
         });
         return updatedData;
       });

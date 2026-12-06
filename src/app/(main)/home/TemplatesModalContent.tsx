@@ -21,7 +21,7 @@ export function TemplatesModalContent({ takenUrls, onAddSuccess }: TemplatesModa
   const [pendingSlug, setPendingSlug] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  const useTemplate = async (slug: string) => {
+  const createFromTemplate = async (slug: string) => {
     const template = reportTemplates.find((item) => item.slug === slug);
     if (!template || pendingSlug) return;
     setPendingSlug(slug);
@@ -80,7 +80,7 @@ export function TemplatesModalContent({ takenUrls, onAddSuccess }: TemplatesModa
             <div>
               <Button
                 size="sm"
-                onClick={() => useTemplate(template.slug)}
+                onClick={() => createFromTemplate(template.slug)}
                 disabled={pendingSlug !== null}
               >
                 {pendingSlug === template.slug ? "Adding..." : "Use"}

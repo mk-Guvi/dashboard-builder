@@ -1,27 +1,38 @@
-## Getting Started
+# Dashboard builder
 
-#### Dependency Setup
+Next.js dashboard editor with PostgreSQL and Better Auth.
 
-- Next Js
-- React
-- Typescript
-- node version: ^18.14.2
-
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `DATABASE_URL`, `BETTER_AUTH_SECRET` (a randomly generated secret of at least 32 characters), and `BETTER_AUTH_URL=http://localhost:3001` in `.env.local`. Open http://localhost:3001.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Neon database and Vercel
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+Use a pooled Neon connection for `DATABASE_URL` and a direct connection for `DATABASE_URL_UNPOOLED`. Require TLS (`sslmode=verify-full`). Initialize a new database with Node.js 22 or newer:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+node --env-file=.env.neon.local db/migrate.mjs
+```
+
+The migration creates the dashboard and authentication tables; it does not copy local users or data. The optional `db/002_seed.sql` contains sample sales metrics. The services importer expects an external `service-usage.json` file and is not run automatically.
+
+Import `mk-Guvi/dashboard-builder` into Vercel. The project uses Next.js, Fluid compute, and the Singapore function region to match its Neon database. Configure these production environment variables before deploying:
+
+- `DATABASE_URL`: pooled Neon URL, stored as a secret.
+- `BETTER_AUTH_SECRET`: a separate random production secret, stored as a secret.
+- `BETTER_AUTH_URL`: the exact HTTPS production origin.
+
+Keep preview deployments on a separate database branch and separate auth secret. Never commit environment files, database credentials, or production data. `.gitignore` and `.vercelignore` exclude environment files.
+
+The current app is a shared workspace: signed-in users can access all dashboards and datasets. It does not implement per-user dashboard ownership.
+
+Run `npm run build` before deployment. Dependency audit findings must be evaluated separately from a successful build; an audit is not a full security review.
 
 ## Learn More
 
