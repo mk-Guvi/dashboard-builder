@@ -24,12 +24,14 @@ export default function HomePage() {
     <main className="flex h-full flex-col gap-3 bg-background ">
       <header className="inline-flex justify-between gap-2 px-2 flex-wrap">
         <h1 className="font-semibold tracking-wide text-2xl">My Dashboards</h1>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={onOpenTemplatesModal}>
-            Templates
-          </Button>
-          <Button onClick={onOpenCreateReportModal}>Create Dashboard</Button>
-        </div>
+        {!homeState.loading && homeState.reports.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={onOpenTemplatesModal}>
+              Templates
+            </Button>
+            <Button onClick={onOpenCreateReportModal}>Create Dashboard</Button>
+          </div>
+        )}
       </header>
       <section className="w-full flex-1 overflow-auto p-1 py-3">
         {homeState?.loading ? (
